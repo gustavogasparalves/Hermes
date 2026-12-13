@@ -5,7 +5,71 @@ import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
 
 
-# Constants / Constantes
+# =========================================
+# VISUAL SETTINGS / CONFIGURACOES VISUAIS
+# =========================================
+
+BACKGROUND = "#0d1117"
+FOREGROUND = "#e6edf3"
+GRID = "#30363d"
+
+EARTH = "#58a6ff"
+MARS = "#f0883e"
+SUN = "#e3b341"
+HERMES = "#3fb950"
+
+colors = [
+    "#3fb950",
+    "#ff7b72",
+    "#bc8cff"
+]
+
+plt.rcParams.update({
+
+    "figure.facecolor": BACKGROUND,
+    "axes.facecolor": BACKGROUND,
+    "savefig.facecolor": BACKGROUND,
+    "savefig.edgecolor": BACKGROUND,
+
+    "text.color": FOREGROUND,
+    "axes.labelcolor": FOREGROUND,
+    "axes.titlecolor": FOREGROUND,
+    "axes.edgecolor": "#8b949e",
+
+    "xtick.color": "#c9d1d9",
+    "ytick.color": "#c9d1d9",
+
+    "grid.color": GRID,
+    "grid.alpha": 0.65,
+    "grid.linewidth": 0.6,
+
+    "legend.facecolor": "#161b22",
+    "legend.edgecolor": GRID,
+    "legend.labelcolor": FOREGROUND,
+    "legend.framealpha": 1.0,
+
+    "font.family": "DejaVu Sans",
+    "font.size": 10,
+
+    "axes.titlesize": 13,
+    "axes.titleweight": "medium",
+    "axes.labelsize": 10,
+
+    "lines.linewidth": 1.5,
+
+    "axes.prop_cycle": plt.cycler(color=[
+        EARTH,
+        MARS,
+        HERMES,
+        "#ff7b72",
+        "#bc8cff"
+    ])
+})
+
+
+# =========================================
+# CONSTANTS / CONSTANTES
+# =========================================
 
 AU = 149597870700.0
 DAY = 86400.0
@@ -13,7 +77,9 @@ DAY = 86400.0
 out = Path(__file__).resolve().parents[1] / "output"
 
 
-# Fortran results / Resultados do Fortran
+# =========================================
+# FORTRAN RESULTS / RESULTADOS DO FORTRAN
+# =========================================
 
 d = np.genfromtxt(
     out / "mission.csv",
@@ -31,17 +97,17 @@ leg = d["leg"].astype(int)
 
 t = d["time"] / DAY
 
-r = np.column_stack((d["x"], d["y"])) / AU
+r = np.column_stack(
+    (d["x"], d["y"])
+) / AU
 
-e = np.column_stack((d["ex"], d["ey"])) / AU
+e = np.column_stack(
+    (d["ex"], d["ey"])
+) / AU
 
-m = np.column_stack((d["mx"], d["my"])) / AU
-
-colors = [
-    "green",
-    "firebrick",
-    "purple"
-]
+m = np.column_stack(
+    (d["mx"], d["my"])
+) / AU
 
 labels = [
     "Mars - Earth",
@@ -71,21 +137,30 @@ fig, ax = plt.subplots(
 q = ax[0, 0]
 
 q.plot(
-    e[:, 0], e[:, 1],
+    e[:, 0],
+    e[:, 1],
     "--",
+    color=EARTH,
+    alpha=0.65,
+    linewidth=1.0,
     label="Earth orbit"
 )
 
 q.plot(
-    m[:, 0], m[:, 1],
+    m[:, 0],
+    m[:, 1],
     "--",
+    color=MARS,
+    alpha=0.65,
+    linewidth=1.0,
     label="Mars orbit"
 )
 
 q.scatter(
     0, 0,
-    color="gold",
+    color=SUN,
     s=90,
+    zorder=5,
     label="Sun"
 )
 
@@ -98,13 +173,15 @@ for i, (c, label) in enumerate(
     q.plot(
         *x.T,
         color=c,
+        linewidth=1.6,
         label=label
     )
 
     q.scatter(
         *x[-1],
         color=c,
-        s=20
+        s=25,
+        zorder=5
     )
 
 q.set(
@@ -118,11 +195,25 @@ q.legend(fontsize=8)
 
 # Gravity assists / Assistencias gravitacionais
 
-for q, planet, radius, idx, name in [
+for q, planet, radius, idx, name, color in [
 
-    (ax[0, 1], e, 6371., enc[0], "Earth"),
+    (
+        ax[0, 1],
+        e,
+        6371.,
+        enc[0],
+        "Earth",
+        EARTH
+    ),
 
-    (ax[1, 0], m, 3389.5, enc[1], "Mars")
+    (
+        ax[1, 0],
+        m,
+        3389.5,
+        enc[1],
+        "Mars",
+        MARS
+    )
 
 ]:
 
@@ -138,6 +229,8 @@ for q, planet, radius, idx, name in [
 
     q.plot(
         *rel[mask].T,
+        color=HERMES,
+        linewidth=1.8,
         label="Hermes"
     )
 
@@ -145,14 +238,18 @@ for q, planet, radius, idx, name in [
         plt.Circle(
             (0, 0),
             radius,
-            alpha=.4,
+            facecolor=color,
+            edgecolor=color,
+            alpha=0.65,
             label=name
         )
     )
 
     q.scatter(
         *rel[idx],
-        s=25,
+        color=FOREGROUND,
+        s=30,
+        zorder=5,
         label="Encounter"
     )
 
@@ -175,6 +272,9 @@ rel = (
 
 q.plot(
     *rel.T,
+    color=HERMES,
+    linewidth=1.6,
+    zorder=3,
     label="Hermes"
 )
 
@@ -182,7 +282,9 @@ q.add_patch(
     plt.Circle(
         (0, 0),
         6371.,
-        alpha=.4,
+        facecolor=EARTH,
+        edgecolor=EARTH,
+        alpha=0.55,
         label="Earth"
     )
 )
@@ -193,7 +295,10 @@ q.set(
     ylabel="Relative y [km]"
 )
 
-q.legend()
+q.legend(fontsize=8)
+
+
+# Plot settings / Configuracoes dos graficos
 
 for q in ax.flat:
 
@@ -202,11 +307,15 @@ for q in ax.flat:
         adjustable="box"
     )
 
-    q.grid(alpha=.25)
+    q.grid(alpha=0.65)
+
+    q.set_axisbelow(True)
 
 fig.savefig(
     out / "mission.png",
-    dpi=200
+    dpi=200,
+    facecolor=BACKGROUND,
+    bbox_inches="tight"
 )
 
 
@@ -229,7 +338,8 @@ q = ax2[0, 0]
 
 q.plot(
     td,
-    a["speed"] / 1000
+    a["speed"] / 1000,
+    color=HERMES
 )
 
 q.set(
@@ -246,12 +356,14 @@ q = ax2[0, 1]
 q.semilogy(
     td,
     a["earth_distance"] / 1000,
+    color=EARTH,
     label="Earth"
 )
 
 q.semilogy(
     td,
     a["mars_distance"] / 1000,
+    color=MARS,
     label="Mars"
 )
 
@@ -270,7 +382,8 @@ q = ax2[0, 2]
 
 q.plot(
     td,
-    a["solar_energy"] / 1e6
+    a["solar_energy"] / 1e6,
+    color="#bc8cff"
 )
 
 q.set(
@@ -288,9 +401,10 @@ for q in ax2[0]:
 
         q.axvline(
             t[idx],
-            ls="--",
-            color="gray",
-            alpha=.5
+            linestyle="--",
+            color="#8b949e",
+            linewidth=0.8,
+            alpha=0.65
         )
 
 
@@ -307,7 +421,8 @@ for j, axis in enumerate(("x", "y")):
         q.plot(
             d[axis][mask] / AU,
             d["v" + axis][mask] / 1000,
-            color=c
+            color=c,
+            label=labels[i-1]
         )
 
     q.set(
@@ -315,6 +430,8 @@ for j, axis in enumerate(("x", "y")):
         xlabel=axis + " [AU]",
         ylabel="v" + axis + " [km/s]"
     )
+
+    q.legend(fontsize=7)
 
 
 # Final orbit altitude / Altitude da orbita final
@@ -328,7 +445,8 @@ q.plot(
         a["time"][mask]
         - a["time"][mask][0]
     ) / 60,
-    a["earth_distance"][mask] / 1000 - 6371
+    a["earth_distance"][mask] / 1000 - 6371,
+    color=EARTH
 )
 
 q.set(
@@ -343,13 +461,20 @@ q.ticklabel_format(
     useOffset=False
 )
 
+
+# Plot settings / Configuracoes dos graficos
+
 for q in ax2.flat:
 
-    q.grid(alpha=.25)
+    q.grid(alpha=0.65)
+
+    q.set_axisbelow(True)
 
 fig2.savefig(
     out / "mission_diagnostics.png",
-    dpi=200
+    dpi=200,
+    facecolor=BACKGROUND,
+    bbox_inches="tight"
 )
 
 
@@ -358,61 +483,99 @@ fig2.savefig(
 # =========================================
 
 fig3, ax3 = plt.subplots(
-    figsize=(9, 8)
+    figsize=(9, 8),
+    constrained_layout=True
 )
+
+
+# Earth orbit / Orbita terrestre
 
 ax3.plot(
     *e.T,
     "--",
-    color="royalblue",
-    alpha=.3
+    color=EARTH,
+    linewidth=1.0,
+    alpha=0.45
 )
+
+
+# Mars orbit / Orbita marciana
 
 ax3.plot(
     *m.T,
     "--",
-    color="orangered",
-    alpha=.3
+    color=MARS,
+    linewidth=1.0,
+    alpha=0.45
 )
+
+
+# Reference trajectory / Trajetoria de referencia
 
 ax3.plot(
     *r.T,
-    color="green",
-    alpha=.18
+    color=HERMES,
+    linewidth=1.0,
+    alpha=0.18
 )
+
+
+# Sun / Sol
 
 ax3.scatter(
     0, 0,
-    color="gold",
-    s=100,
+    color=SUN,
+    s=120,
+    zorder=5,
     label="Sun"
 )
+
+
+# Earth / Terra
 
 pe, = ax3.plot(
     [], [],
     "o",
-    color="royalblue",
+    color=EARTH,
+    markersize=8,
+    zorder=6,
     label="Earth"
 )
+
+
+# Mars / Marte
 
 pm, = ax3.plot(
     [], [],
     "o",
-    color="orangered",
+    color=MARS,
+    markersize=7,
+    zorder=6,
     label="Mars"
 )
+
+
+# Spacecraft / Espaconave
 
 ph, = ax3.plot(
     [], [],
     "o",
-    color="green",
+    color=HERMES,
+    markeredgecolor=FOREGROUND,
+    markeredgewidth=0.5,
+    markersize=5,
+    zorder=7,
     label="Hermes"
 )
 
+
+# Spacecraft trajectory / Trajetoria da espaconave
+
 trail, = ax3.plot(
     [], [],
-    color="green",
-    lw=1.4
+    color=HERMES,
+    linewidth=1.6,
+    zorder=4
 )
 
 status = ax3.set_title("Hermes")
@@ -427,7 +590,9 @@ ax3.set_aspect(
     adjustable="box"
 )
 
-ax3.grid(alpha=.25)
+ax3.grid(alpha=0.65)
+
+ax3.set_axisbelow(True)
 
 ax3.legend(loc="upper right")
 
@@ -475,9 +640,11 @@ re, rm, rh = map(
 def update(i):
 
     for artist, q in (
+
         (pe, re),
         (pm, rm),
         (ph, rh)
+
     ):
 
         artist.set_data(
@@ -506,6 +673,8 @@ def update(i):
     return pe, pm, ph, trail, status
 
 
+# Animation settings / Configuracoes da animacao
+
 anim = FuncAnimation(
     fig3,
     update,
@@ -514,5 +683,10 @@ anim = FuncAnimation(
     blit=False,
     repeat=True
 )
+
+
+# =========================================
+# DISPLAY / EXIBICAO
+# =========================================
 
 plt.show()
