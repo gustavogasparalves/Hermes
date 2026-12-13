@@ -1,5 +1,6 @@
 name = "Hermes"
 version = "1.0.0"
+license = "MIT"
 author = "Gustavo Gaspar Alves"
 maintainer = "gustavogasparalves@gmail.com"
 copyright = "Copyright 2026, Gustavo Gaspar Alves"
