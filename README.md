@@ -3,7 +3,7 @@
 [![Fortran](https://img.shields.io/badge/Fortran-734F96?logo=fortran&logoColor=white)](https://fortran-lang.org/)
 [![FPM](https://img.shields.io/badge/FPM-Build-blue)](https://fpm.fortran-lang.org/)
 [![Version](https://img.shields.io/badge/version-1.0.0-informational)]()
-
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ## Overview
 
 Hermes is a numerical orbital dynamics and
@@ -434,3 +434,9 @@ of the mission depicted in the film.
 Federal University of São João del-Rei (UFSJ), Brazil.
 
 [GitHub](https://github.com/gustavogasparalves)
+## License
+
+Distributed under the MIT License.
+See [LICENSE](LICENSE) for details.
+
+Copyright © 2026 Gustavo Gaspar Alves.
