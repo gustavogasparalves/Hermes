@@ -1,0 +1,31 @@
+# Fortran build files
+build/
+*.mod
+*.smod
+*.o
+*.obj
+*.exe
+*.a
+
+# Simulation results
+output/
+*.vtk
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db

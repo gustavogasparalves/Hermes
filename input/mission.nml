@@ -1,0 +1,18 @@
+&mission_settings
+
+    tmin_days = 80
+    tmax_days = 620
+    grid_days = 20
+
+    earth_alt_km = 300
+    mars_alt_km = 250
+
+    ephemeris_step = 3600
+
+    cruise_step = 900
+    local_step = 5
+    orbit_step = 2.5
+
+    final_orbits = 5
+
+/
